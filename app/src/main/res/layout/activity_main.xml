@@ -15,11 +15,29 @@
         android:layout_marginTop="638dp"
         android:layout_marginEnd="60dp"
         android:layout_marginBottom="47dp"
-        android:text="Next Page"
+        android:text="Start Jorney"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.0" />
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="262dp"
+        android:layout_height="290dp"
+        android:layout_marginStart="74dp"
+        android:layout_marginTop="185dp"
+        android:layout_marginEnd="75dp"
+        android:layout_marginBottom="163dp"
+        android:fontFamily="sans-serif-condensed"
+
+        android:text="Hello User,\nThis app lets you calculate your protein, carbs, and fat according to your plan.\nPlease enter proper values for correct calculations."
+        android:textAlignment="center"
+        android:textSize="24sp"
+        app:layout_constraintBottom_toTopOf="@+id/pgBtn1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

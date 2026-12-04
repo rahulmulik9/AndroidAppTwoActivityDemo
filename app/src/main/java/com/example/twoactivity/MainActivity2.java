@@ -7,7 +7,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -18,14 +17,20 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.Locale;
 
 public class MainActivity2 extends AppCompatActivity {
+
+    private static final double MIN_BMR = 1500;
+    private static final double MAX_BMR = 2500;
+
     double currentBmr = 0.00;
+    private TextView tvResult;
+    private Button btnNext;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main2);
 
-        // Preserve 24dp padding alongside edge-to-edge system bars
         int pad = Math.round(24 * getResources().getDisplayMetrics().density);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -38,16 +43,14 @@ public class MainActivity2 extends AppCompatActivity {
             return insets;
         });
 
-        // BMR Calculator setup
         RadioButton rbMale = findViewById(R.id.rbMale);
         EditText etAge = findViewById(R.id.etAge);
         EditText etWeight = findViewById(R.id.etWeight);
         EditText etHeight = findViewById(R.id.etHeight);
         Button btnCalculate = findViewById(R.id.btnCalculate);
-        TextView tvResult = findViewById(R.id.tvResult);
-        Button btnNext = findViewById(R.id.pgBtn2);
+        tvResult = findViewById(R.id.tvResult);
+        btnNext = findViewById(R.id.pgBtn2);
 
-        // Keep Next Page disabled until a valid BMR (1500 - 2500) is calculated
         btnNext.setEnabled(false);
 
         btnCalculate.setOnClickListener(v -> {
@@ -56,9 +59,7 @@ public class MainActivity2 extends AppCompatActivity {
             String heightStr = etHeight.getText().toString().trim();
 
             if (ageStr.isEmpty() || weightStr.isEmpty() || heightStr.isEmpty()) {
-                btnNext.setEnabled(false);
-                tvResult.setTextColor(Color.RED);
-                tvResult.setText("Error: Some values are missing");
+                showError("Error: Some values are missing");
                 return;
             }
 
@@ -68,33 +69,22 @@ public class MainActivity2 extends AppCompatActivity {
                 double height = Double.parseDouble(heightStr);
 
                 if (age <= 0 || weight <= 0 || height <= 0) {
-                    btnNext.setEnabled(false);
-                    tvResult.setTextColor(Color.RED);
-                    tvResult.setText("Error: Some values are wrong");
+                    showError("Error: Some values are wrong");
                     return;
                 }
 
-                // Mifflin-St Jeor Equation
-                double bmr = (10 * weight) + (6.25 * height) - (5 * age);
-                bmr += rbMale.isChecked() ? 5 : -161;
+                double bmr = calculateBmr(weight, height, age, rbMale.isChecked());
                 currentBmr = bmr;
-                if (bmr >= 1500 && bmr <= 2500) {
-                    // Valid range: show result and activate Next Page button
-                    tvResult.setTextColor(Color.parseColor("#2E7D32")); // Dark green
-                    tvResult.setText(String.format(Locale.getDefault(), "BMR: %.0f Calories/day", bmr));
-                    btnNext.setEnabled(true);
+
+                if (bmr >= MIN_BMR && bmr <= MAX_BMR) {
+                    showResult(bmr);
                 } else {
-                    // Outside 1500 - 2500 range: show error and keep button disabled
-                    tvResult.setTextColor(Color.RED);
-                    tvResult.setText(String.format(Locale.getDefault(),
+                    showError(String.format(Locale.getDefault(),
                             "Error: Some values are wrong (BMR: %.0f kcal/day)", bmr));
-                    btnNext.setEnabled(false);
                 }
 
             } catch (NumberFormatException e) {
-                btnNext.setEnabled(false);
-                tvResult.setTextColor(Color.RED);
-                tvResult.setText("Error: Some values are wrong");
+                showError("Error: Some values are wrong");
             }
         });
 
@@ -103,5 +93,25 @@ public class MainActivity2 extends AppCompatActivity {
             intent.putExtra("USER_BMR", currentBmr);
             startActivity(intent);
         });
+    }
+
+    // Mifflin-St Jeor Equation
+    private double calculateBmr(double weight, double height, int age, boolean isMale) {
+        double bmr = (10 * weight) + (6.25 * height) - (5 * age);
+        return bmr + (isMale ? 5 : -161);
+    }
+
+    // Red message + Next button disabled
+    private void showError(String message) {
+        btnNext.setEnabled(false);
+        tvResult.setTextColor(Color.RED);
+        tvResult.setText(message);
+    }
+
+    // Green result + Next button enabled
+    private void showResult(double bmr) {
+        tvResult.setTextColor(Color.parseColor("#2E7D32")); // Dark green
+        tvResult.setText(String.format(Locale.getDefault(), "BMR: %.0f Calories/day", bmr));
+        btnNext.setEnabled(true);
     }
 }
