@@ -18,7 +18,7 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.Locale;
 
 public class MainActivity2 extends AppCompatActivity {
-
+    double currentBmr = 0.00;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -77,7 +77,7 @@ public class MainActivity2 extends AppCompatActivity {
                 // Mifflin-St Jeor Equation
                 double bmr = (10 * weight) + (6.25 * height) - (5 * age);
                 bmr += rbMale.isChecked() ? 5 : -161;
-
+                currentBmr = bmr;
                 if (bmr >= 1500 && bmr <= 2500) {
                     // Valid range: show result and activate Next Page button
                     tvResult.setTextColor(Color.parseColor("#2E7D32")); // Dark green
@@ -99,8 +99,8 @@ public class MainActivity2 extends AppCompatActivity {
         });
 
         btnNext.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity2.this, MainActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+            Intent intent = new Intent(MainActivity2.this, MainActivity3.class);
+            intent.putExtra("USER_BMR", currentBmr);
             startActivity(intent);
         });
     }
