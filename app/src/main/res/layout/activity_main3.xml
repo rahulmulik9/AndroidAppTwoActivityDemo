@@ -31,7 +31,7 @@
     <EditText
         android:id="@+id/etWeightLoss"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="50dp"
         android:layout_marginTop="20dp"
         android:hint="Weight to lose (kg)"
         android:inputType="numberDecimal"
@@ -42,7 +42,7 @@
     <EditText
         android:id="@+id/etDays"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="50dp"
         android:layout_marginTop="12dp"
         android:hint="Time period (days)"
         android:inputType="number"
