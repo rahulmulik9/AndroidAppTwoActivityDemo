@@ -12,7 +12,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.Locale;
-
+//this is main class for application entry 
 public class MainActivity4 extends AppCompatActivity {
 
     @Override
